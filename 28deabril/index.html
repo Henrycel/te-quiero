@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para ti ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to top, #000000, #0a0f1f, #1a2a40);
+      height: 100vh;
+    }
+
+    h1 {
+      position: absolute;
+      top: 10%;
+      width: 100%;
+      font-size: 3em;
+      color: #ffc0cb;
+      animation: latido 1s infinite;
+      text-shadow: 0 0 15px rgba(255, 105, 180, 0.8);
+    }
+
+    @keyframes latido {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .flor {
+      position: absolute;
+      font-size: 28px;
+      animation: caer linear infinite;
+    }
+
+    @keyframes caer {
+      from { transform: translateY(-100px); }
+      to { transform: translateY(100vh); }
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Te quiero mucho "jessica"❤️</h1>
+<canvas id="corazon"></canvas>
+
+<script>
+function crearFlor() {
+  const flor = document.createElement("div");
+  flor.classList.add("flor");
+
+  const flores = ["🌷", "🌻"];
+  flor.innerHTML = flores[Math.floor(Math.random() * flores.length)];
+
+  flor.style.left = Math.random() * 100 + "vw";
+  flor.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+  document.body.appendChild(flor);
+
+  setTimeout(() => flor.remove(), 5000);
+}
+setInterval(crearFlor, 300);
+
+const canvas = document.getElementById("corazon");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function dibujarCorazon() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  for (let i = 0; i < Math.PI * 2; i += 0.2) {
+    let x = 16 * Math.pow(Math.sin(i), 3);
+    let y = -(13 * Math.cos(i) - 5 * Math.cos(2*i) - 2 * Math.cos(3*i) - Math.cos(4*i));
+
+    let scale = 15;
+
+    let posX = canvas.width / 2 + x * scale;
+    let posY = canvas.height / 2 + y * scale;
+
+    ctx.font = "20px Arial";
+    ctx.fillText(Math.random() > 0.5 ? "🌷" : "🌻", posX, posY);
+  }
+
+  requestAnimationFrame(dibujarCorazon);
+}
+
+dibujarCorazon();
+</script>
+
+</body>
+</html>
